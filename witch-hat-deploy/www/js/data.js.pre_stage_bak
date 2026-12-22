@@ -1,0 +1,393 @@
+/* =========================================================
+   WITCH HAT RPG: CHRONICLES OF OCHREIA — GAME DATA
+   (Fireball & 2-Rune Spells, Aqua Sigil, Bandit Hideout Raid)
+   ========================================================= */
+
+const GAME_DATA = {
+  classes: {
+    scholar: {
+      id: "scholar",
+      name: "Scholar",
+      icon: "📖",
+      element: "arcane",
+      scalingLabel: "Scales with MAG + Max MP",
+      desc: "Arcane tactician. Higher Max MP boosts Arcane spell power, and Strike restores extra MP.",
+      stats: { hp: 100, mp: 72, atk: 11, mag: 16, def: 10, spd: 12 },
+      growth: { hp: 13, mp: 12, atk: 2, mag: 4, def: 2, spd: 2 },
+      starterSpell: "arcane_bolt",
+      defaultLook: { hat: "#2f4785", robe: "#253563", trim: "#f2c96b" },
+      evolutions: [
+        { tier: 1, level: 1, title: "Arcane Scholar", bonus: "Arcane spells gain +15% of Max MP as bonus power" },
+        { tier: 2, level: 5, title: "Runic Sage", bonus: "+20 Max MP & Strike restores +16 MP" },
+        { tier: 3, level: 10, title: "Grand Archivist", bonus: "+25% All Spell Power" }
+      ]
+    },
+    pyro: {
+      id: "pyro",
+      name: "Pyromancer",
+      icon: "🔥",
+      element: "fire",
+      scalingLabel: "Scales with MAG + 30% Fire Crit",
+      desc: "Explosive glass cannon. Fire spells deal +25% bonus damage and can Critically Strike.",
+      stats: { hp: 90, mp: 55, atk: 13, mag: 21, def: 7, spd: 13 },
+      growth: { hp: 11, mp: 8, atk: 2, mag: 6, def: 1, spd: 2 },
+      starterSpell: "ember_lance",
+      defaultLook: { hat: "#9c2828", robe: "#6b1b1b", trim: "#ffbe4f" },
+      evolutions: [
+        { tier: 1, level: 1, title: "Cinder Witch", bonus: "+25% Fire Damage & 30% Fire Crit Chance" },
+        { tier: 2, level: 5, title: "Blaze Weaver", bonus: "+6 MAG & Crits deal 1.65× Damage" },
+        { tier: 3, level: 10, title: "Solar Phoenix", bonus: "Fire Spells Break +1 extra Shield" }
+      ]
+    },
+    frost: {
+      id: "frost",
+      name: "Cryomancer",
+      icon: "❄️",
+      element: "ice",
+      scalingLabel: "Scales with MAG + DEF",
+      desc: "Armored frost battlemage. Your DEF stat directly adds to Ice & Water spell damage.",
+      stats: { hp: 115, mp: 56, atk: 11, mag: 15, def: 16, spd: 9 },
+      growth: { hp: 16, mp: 8, atk: 2, mag: 3, def: 4, spd: 1 },
+      starterSpell: "frost_shard",
+      defaultLook: { hat: "#286d94", robe: "#1c4a6b", trim: "#9ee8ff" },
+      evolutions: [
+        { tier: 1, level: 1, title: "Rime Novice", bonus: "Ice & Water spells add +60% of DEF to spell power" },
+        { tier: 2, level: 5, title: "Glacier Warden", bonus: "+20 Max HP & +5 DEF" },
+        { tier: 3, level: 10, title: "Winter Sovereign", bonus: "Guard also reflects frost damage" }
+      ]
+    },
+    druid: {
+      id: "druid",
+      name: "Briar Druid",
+      icon: "🌿",
+      element: "nature",
+      scalingLabel: "Scales with MAG + Max HP",
+      desc: "Resilient grove witch. High Max HP empowers Nature spells and makes potions heal +20% more.",
+      stats: { hp: 132, mp: 52, atk: 14, mag: 14, def: 12, spd: 10 },
+      growth: { hp: 22, mp: 7, atk: 3, mag: 3, def: 3, spd: 1 },
+      starterSpell: "briar_whip",
+      defaultLook: { hat: "#2b6b3f", robe: "#1e4a2c", trim: "#d6b85a" },
+      evolutions: [
+        { tier: 1, level: 1, title: "Herb Witch", bonus: "Nature spells add +10% of Max HP as bonus power" },
+        { tier: 2, level: 5, title: "Grove Keeper", bonus: "+28 Max HP & Potions heal +25% more" },
+        { tier: 3, level: 10, title: "Elder Verdant", bonus: "Regenerate 6% HP at the end of each turn" }
+      ]
+    },
+    hexer: {
+      id: "hexer",
+      name: "Shadow Hexer",
+      icon: "🌙",
+      element: "shadow",
+      scalingLabel: "Scales with MAG + SPD (Night Bonus)",
+      desc: "Swift nocturnal caster. SPD boosts Shadow spell power, with +20% bonus damage at Night.",
+      stats: { hp: 94, mp: 60, atk: 12, mag: 17, def: 8, spd: 18 },
+      growth: { hp: 12, mp: 9, atk: 2, mag: 4, def: 2, spd: 4 },
+      starterSpell: "dusk_hex",
+      defaultLook: { hat: "#4b2870", robe: "#2c1745", trim: "#c996ff" },
+      evolutions: [
+        { tier: 1, level: 1, title: "Moon Acolyte", bonus: "Shadow spells add +55% of SPD (+20% at Night)" },
+        { tier: 2, level: 5, title: "Eclipse Hexer", bonus: "+5 MAG & +4 SPD" },
+        { tier: 3, level: 10, title: "Astral Coven Lord", bonus: "Shadow Spells drain 18% of damage as HP" }
+      ]
+    }
+  },
+
+  dlcClasses: [
+    { id: "chrono", name: "Chronomancer", icon: "⏳", desc: "DLC: Bend turn order & rewind wounds." },
+    { id: "alchemist", name: "Alchemist", icon: "⚗️", desc: "DLC: Transmute glyphs into volatile flasks." },
+    { id: "starcaller", name: "Starcaller", icon: "☄️", desc: "DLC: Summon astral meteors from the void." }
+  ],
+
+  appearance: {
+    skins: [
+      { id: "fair", name: "Porcelain", hex: "#ffe0c4" },
+      { id: "warm", name: "Warm Peach", hex: "#f0be96" },
+      { id: "tan", name: "Golden Tan", hex: "#d69b6c" },
+      { id: "brown", name: "Chestnut", hex: "#9c643c" },
+      { id: "deep", name: "Deep Umber", hex: "#633b22" }
+    ],
+    hairStyles: [
+      { id: "long", name: "Long Flowing" },
+      { id: "bob", name: "Short Bob" },
+      { id: "twintails", name: "Twin Tails" },
+      { id: "braids", name: "Side Braids" }
+    ],
+    hairColors: [
+      { id: "raven", name: "Raven", hex: "#1f2233" },
+      { id: "chestnut", name: "Chestnut", hex: "#5e3624" },
+      { id: "gold", name: "Sunlit", hex: "#e6be5c" },
+      { id: "crimson", name: "Crimson", hex: "#a82a38" },
+      { id: "silver", name: "Moon Silver", hex: "#cfd9eb" },
+      { id: "violet", name: "Lavender", hex: "#8a5cd6" },
+      { id: "emerald", name: "Moss", hex: "#2d8a5b" }
+    ],
+    eyeColors: [
+      { id: "amber", name: "Amber", hex: "#f0a830" },
+      { id: "emerald", name: "Emerald", hex: "#38c46e" },
+      { id: "sapphire", name: "Sapphire", hex: "#4298f5" },
+      { id: "ruby", name: "Ruby", hex: "#e0485c" },
+      { id: "amethyst", name: "Amethyst", hex: "#b56ef5" }
+    ],
+    dyes: [
+      { id: "navy", hex: "#2f4785" },
+      { id: "crimson", hex: "#9c2828" },
+      { id: "teal", hex: "#286d94" },
+      { id: "forest", hex: "#2b6b3f" },
+      { id: "plum", hex: "#4b2870" },
+      { id: "charcoal", hex: "#2c3140" },
+      { id: "gold", hex: "#f2c96b" },
+      { id: "ivory", hex: "#ece3cc" }
+    ]
+  },
+
+  elements: {
+    arcane:    { icon: "✨", name: "Arcane",    color: "#9ee8ff" },
+    fire:      { icon: "🔥", name: "Fire",      color: "#ff7e47" },
+    water:     { icon: "💧", name: "Water",     color: "#3b9eff" },
+    ice:       { icon: "❄️", name: "Ice",       color: "#6cd4ff" },
+    nature:    { icon: "🌿", name: "Nature",    color: "#65d97a" },
+    shadow:    { icon: "🌙", name: "Shadow",    color: "#b980ff" },
+    forbidden: { icon: "👁️", name: "Forbidden", color: "#ff3b6b" },
+    phys:      { icon: "⚔️", name: "Strike",    color: "#f2c96b" }
+  },
+
+  // Spells (5 Starters + 2-Rune Basics + Advanced Combos + 3 Hidden Forbidden Spells)
+  spells: {
+    // Starter Spells
+    arcane_bolt:   { id: "arcane_bolt",   name: "Arcane Bolt",   element: "arcane", mp: 8,  power: 1.35, desc: "Focused bolt of starlight." },
+    ember_lance:   { id: "ember_lance",   name: "Ember Lance",   element: "fire",   mp: 9,  power: 1.45, desc: "Hurls a searing spear of fire." },
+    frost_shard:   { id: "frost_shard",   name: "Frost Shard",   element: "ice",    mp: 8,  power: 1.35, desc: "Launches razor ice crystals." },
+    briar_whip:    { id: "briar_whip",    name: "Briar Whip",    element: "nature", mp: 8,  power: 1.35, desc: "Lashes the foe with thorned vines." },
+    dusk_hex:      { id: "dusk_hex",      name: "Dusk Hex",      element: "shadow", mp: 9,  power: 1.40, desc: "Curses the foe with twilight." },
+
+    // 2-Rune Basic Crafted Spells
+    fireball:      { id: "fireball",      name: "Fireball",      element: "fire",   mp: 11, power: 1.68, desc: "Crafted: Classic blazing orb of fire." },
+    tidal_wave:    { id: "tidal_wave",    name: "Tidal Wave",    element: "water",  mp: 11, power: 1.65, desc: "Crafted: Crashing surge of ocean water." },
+    icicle_spear:  { id: "icicle_spear",  name: "Icicle Spear",  element: "ice",    mp: 11, power: 1.65, desc: "Crafted: Piercing lance of solid ice." },
+    vine_snare:    { id: "vine_snare",    name: "Vine Snare",    element: "nature", mp: 11, power: 1.62, desc: "Crafted: Entangling roots that crush foes." },
+    shadow_bolt:   { id: "shadow_bolt",   name: "Shadow Bolt",   element: "shadow", mp: 11, power: 1.68, desc: "Crafted: Concentrated bolt of dark mist." },
+
+    // Advanced & Combo Crafted Spells
+    solar_flare:   { id: "solar_flare",   name: "Solar Flare",   element: "fire",   mp: 16, power: 2.15, desc: "Crafted: Miniature sun that scorches foes." },
+    abyssal_tide:  { id: "abyssal_tide",  name: "Abyssal Tide",  element: "water",  mp: 16, power: 2.10, desc: "Crafted: Crushing deep-sea maelstrom." },
+    glacier_nova:  { id: "glacier_nova",  name: "Glacier Nova",  element: "ice",    mp: 16, power: 2.05, desc: "Crafted: Freezing shockwave that shatters shields." },
+    vernal_mend:   { id: "vernal_mend",   name: "Vernal Mend",   element: "nature", mp: 14, power: 0, heal: 0.48, desc: "Crafted: Restores 48% of Max HP." },
+    eclipse_beam:  { id: "eclipse_beam",  name: "Eclipse Beam",  element: "shadow", mp: 18, power: 2.25, desc: "Crafted: Twin lunar rays of dark energy." },
+    astral_prism:  { id: "astral_prism",  name: "Astral Prism",  element: "arcane", mp: 17, power: 2.20, desc: "Crafted: Refracted starlight burst." },
+    steam_burst:   { id: "steam_burst",   name: "Steam Burst",   element: "water",  mp: 15, power: 2.00, desc: "Combo: Scalding blast of fire and water." },
+    frostfire_orb: { id: "frostfire_orb", name: "Frostfire Orb", element: "fire",   mp: 15, power: 1.95, desc: "Combo: Blazing ice sphere that hits hard." },
+    thorn_eclipse: { id: "thorn_eclipse", name: "Thorn Eclipse", element: "shadow", mp: 17, power: 2.10, desc: "Combo: Shadowed brambles that drain 12% HP.", drain: 0.12 },
+    wildfire_bloom:{ id: "wildfire_bloom",name: "Wildfire Bloom",element: "nature", mp: 16, power: 2.05, desc: "Combo: Explosive fiery spores." },
+
+    // Hidden Forbidden Spells
+    soul_siphon: {
+      id: "soul_siphon", name: "Soul Siphon", element: "forbidden", mp: 20, power: 2.45, drain: 0.30, forbidden: true,
+      desc: "FORBIDDEN: Tears vitality from the target, draining 30% of damage as HP."
+    },
+    abyssal_rift: {
+      id: "abyssal_rift", name: "Abyssal Rift", element: "forbidden", mp: 24, power: 2.95, hpCost: 12, forbidden: true,
+      desc: "FORBIDDEN: Costs 12 HP. Rips open the void, shattering 2 enemy shields."
+    },
+    cataclysm_star: {
+      id: "cataclysm_star", name: "Cataclysm Star", element: "forbidden", mp: 30, power: 3.60, hpCost: 20, forbidden: true,
+      desc: "FORBIDDEN: Costs 20 HP. Calls down a fallen dark star for catastrophic damage."
+    }
+  },
+
+  // Glyphs (Restored Aqua Rune; Forbidden Sigil is drop-only)
+  glyphs: {
+    ignis:     { id: "ignis",     name: "Ignis Rune",     icon: "🔥", shopPrice: 20, desc: "Warm rune of flame." },
+    aqua:      { id: "aqua",      name: "Aqua Rune",      icon: "💧", shopPrice: 20, desc: "Flowing rune of water." },
+    glacio:    { id: "glacio",    name: "Glacio Rune",    icon: "❄️", shopPrice: 20, desc: "Chilled rune of frost." },
+    flora:     { id: "flora",     name: "Flora Rune",     icon: "🌿", shopPrice: 20, desc: "Living rune of growth." },
+    umbra:     { id: "umbra",     name: "Umbra Rune",     icon: "🌙", shopPrice: 25, desc: "Twilight rune of shadow." },
+    aether:    { id: "aether",    name: "Aether Rune",    icon: "✨", shopPrice: 35, desc: "Pure rune of starlight." },
+    forbidden: { id: "forbidden", name: "Forbidden Sigil",icon: "👁️", shopPrice: 0,  desc: "Banned rune dropped only by Dark Witches & the Dark Temple." }
+  },
+
+  // Recipes ordered MOST SPECIFIC -> LEAST SPECIFIC so combos match before 2-rune basics
+  recipes: [
+    // Forbidden Spells
+    { spellId: "cataclysm_star", req: { forbidden: 3, aether: 2 } },
+    { spellId: "abyssal_rift",   req: { forbidden: 2, umbra: 2 } },
+    { spellId: "soul_siphon",    req: { forbidden: 2, flora: 1 } },
+    // 4-Rune Advanced & Combo Spells
+    { spellId: "solar_flare",    req: { ignis: 3, aether: 1 } },
+    { spellId: "abyssal_tide",   req: { aqua: 3, aether: 1 } },
+    { spellId: "glacier_nova",   req: { glacio: 3, aether: 1 } },
+    { spellId: "vernal_mend",    req: { flora: 3, aether: 1 } },
+    { spellId: "eclipse_beam",   req: { umbra: 3, aether: 1 } },
+    { spellId: "astral_prism",   req: { aether: 4 } },
+    { spellId: "steam_burst",    req: { ignis: 2, aqua: 2 } },
+    { spellId: "frostfire_orb",  req: { ignis: 2, glacio: 2 } },
+    { spellId: "thorn_eclipse",  req: { flora: 2, umbra: 2 } },
+    { spellId: "wildfire_bloom", req: { ignis: 2, flora: 2 } },
+    // 2-Rune Basic Spells
+    { spellId: "fireball",       req: { ignis: 2 } },
+    { spellId: "tidal_wave",     req: { aqua: 2 } },
+    { spellId: "icicle_spear",   req: { glacio: 2 } },
+    { spellId: "vine_snare",     req: { flora: 2 } },
+    { spellId: "shadow_bolt",    req: { umbra: 2 } }
+  ],
+
+  items: {
+    hp_potion:    { id: "hp_potion",    name: "Crimson Tonic",     icon: "🧪", type: "consumable", price: 25,  healHp: 55, desc: "Restores 55 HP." },
+    mp_potion:    { id: "mp_potion",    name: "Starlight Tea",     icon: "🫖", type: "consumable", price: 30,  healMp: 35, desc: "Restores 35 MP." },
+    elixir:       { id: "elixir",       name: "Ochreia Elixir",    icon: "✨", type: "consumable", price: 85,  healHp: 140, healMp: 80, desc: "Restores 140 HP & 80 MP." },
+    oak_wand:     { id: "oak_wand",     name: "Briar Oak Wand",    icon: "🪄", type: "wand",       price: 60,  mag: 5, atk: 2, desc: "+5 MAG, +2 ATK." },
+    ember_staff:  { id: "ember_staff",  name: "Cinder Spire Staff",icon: "🔥", type: "wand",       price: 150, mag: 12, spd: 3, desc: "+12 MAG, +3 SPD." },
+    lunar_rod:    { id: "lunar_rod",    name: "Nocturne Moon Rod", icon: "🌙", type: "wand",       price: 280, mag: 20, mp: 24, spd: 5, desc: "+20 MAG, +24 MP, +5 SPD." },
+    moss_charm:   { id: "moss_charm",   name: "Moss Agate Charm",  icon: "🍀", type: "charm",      price: 70,  hp: 30, def: 4, desc: "+30 Max HP, +4 DEF." },
+    tide_pearl:   { id: "tide_pearl",   name: "Salis Tide Pearl",  icon: "🫧", type: "charm",      price: 165, mp: 28, def: 7, desc: "+28 Max MP, +7 DEF." },
+    eclipse_sigil:{ id: "eclipse_sigil",name: "Eclipse Sigil",     icon: "🧿", type: "charm",      price: 310, hp: 50, mag: 10, def: 9, spd: 6, desc: "+50 HP, +10 MAG, +9 DEF, +6 SPD." }
+  },
+
+  enemies: {
+    moss_slime: {
+      id: "moss_slime", name: "Briar Slime", icon: "🟢", tier: 1,
+      hp: 50, atk: 10, def: 6, xp: 22, gold: 18, weak: "ice", shields: 2,
+      dropGlyph: "flora", color: "#4da85b", desc: "Gelatinous forest ooze infused with wild sap."
+    },
+    bandit_scout: {
+      id: "bandit_scout", name: "Bandit Scout", icon: "🗡️", tier: 1, isBandit: true,
+      hp: 58, atk: 12, def: 5, xp: 26, gold: 22, weak: "fire", shields: 2,
+      dropGlyph: "ignis", color: "#b5523b", desc: "A nimble highwayman who knows the location of the Bandit Hideout."
+    },
+    bandit_captain: {
+      id: "bandit_captain", name: "Bandit Captain", icon: "🏴‍☠️", tier: 2, boss: true,
+      hp: 135, atk: 20, def: 10, xp: 85, gold: 90, weak: "water", shields: 4,
+      dropGlyph: "ignis", dropQty: 2, color: "#8f2c24", desc: "Ringleader of the Ochreia Bandit Hideout."
+    },
+    forest_beast: {
+      id: "forest_beast", name: "Thorn Fang", icon: "🐺", tier: 2,
+      hp: 92, atk: 18, def: 8, xp: 45, gold: 38, weak: "fire", shields: 3,
+      dropGlyph: "flora", color: "#6b5442", desc: "An overgrown lupine predator with bark-like fur."
+    },
+    harbor_crab: {
+      id: "harbor_crab", name: "Salis Shellback", icon: "🦀", tier: 2,
+      hp: 105, atk: 16, def: 12, xp: 50, gold: 44, weak: "arcane", shields: 3,
+      dropGlyph: "aqua", color: "#c95342", desc: "Armored crustacean guarding Port Salis tidepools."
+    },
+    frost_wraith: {
+      id: "frost_wraith", name: "Rime Wraith", icon: "👻", tier: 3,
+      hp: 155, atk: 26, def: 12, xp: 88, gold: 76, weak: "fire", shields: 4,
+      dropGlyph: "glacio", color: "#5ec2eb", desc: "Drifting spirit frozen by the northern gales."
+    },
+    shadow_witch: {
+      id: "shadow_witch", name: "Dark Witch", icon: "🧙‍♀️", tier: 3, isDarkWitch: true,
+      hp: 175, atk: 28, def: 13, xp: 105, gold: 95, weak: "arcane", shields: 4,
+      dropGlyph: "forbidden", color: "#6e3ca6", desc: "A secretive coven witch carrying Forbidden Sigils and a map to the Dark Temple."
+    },
+    nocturne_knight: {
+      id: "nocturne_knight", name: "Nocturne Sentinel", icon: "🛡️", tier: 4,
+      hp: 290, atk: 42, def: 20, xp: 185, gold: 165, weak: "nature", shields: 5,
+      dropGlyph: "aether", dropQty: 2, color: "#3d4c7a", desc: "Elite lunar-forged armor patrolling Nocturne Isles."
+    },
+    abyssal_archon: {
+      id: "abyssal_archon", name: "Abyssal Archon", icon: "👁️", tier: 4, isDarkWitch: true,
+      hp: 340, atk: 46, def: 19, xp: 220, gold: 210, weak: "fire", shields: 5,
+      dropGlyph: "forbidden", dropQty: 2, color: "#5e1742", desc: "High priestess of the Sunken Dark Temple wielding banned magic."
+    },
+    eclipse_leviathan: {
+      id: "eclipse_leviathan", name: "Eclipse Leviathan", icon: "🐉", tier: 5, boss: true,
+      hp: 520, atk: 54, def: 24, xp: 420, gold: 450, weak: "arcane", shields: 6,
+      dropGlyph: "aether", dropQty: 3, color: "#4e2a7a", desc: "Ancient sea-wyrm sleeping beneath Nocturne Isles."
+    }
+  },
+
+  mapNodes: [
+    // Continent 1: Ochreia
+    {
+      id: "brindle_town", continent: "ochreia", name: "Brindle Town", icon: "🏘️",
+      x: 215, y: 295, type: "town", bg: "bg_guildhall",
+      desc: "Safe haven with an Inn (free heal) and Town Shop (starter runes & relics)."
+    },
+    {
+      id: "clover_meadow", continent: "ochreia", name: "Clover Meadow", icon: "🌼",
+      x: 315, y: 220, type: "wild", bg: "bg_briar_forest", recLv: 1,
+      enemies: ["moss_slime", "bandit_scout"],
+      desc: "Breezy starter plains ideal for gathering Flora & Ignis runes. (Lv.1–2)"
+    },
+    {
+      id: "briar_forest", continent: "ochreia", name: "Briar Forest", icon: "🌲",
+      x: 435, y: 255, type: "wild", bg: "bg_briar_forest", recLv: 2,
+      enemies: ["bandit_scout", "forest_beast"],
+      desc: "Sun-dappled woodland patrolled by scouts and Thorn Fangs. (Lv.2–4)"
+    },
+    {
+      id: "sunstone_ruins", continent: "ochreia", name: "Sunstone Ruins", icon: "🪨",
+      x: 410, y: 365, type: "wild", bg: "bg_briar_forest", recLv: 4,
+      enemies: ["forest_beast", "shadow_witch"],
+      desc: "Ancient rune pillars where wandering Dark Witches are sometimes spotted. (Lv.4–6)"
+    },
+    {
+      id: "rime_ridge", continent: "ochreia", name: "Rime Ridge", icon: "🏔️",
+      x: 565, y: 135, type: "wild", bg: "bg_briar_forest", recLv: 5,
+      enemies: ["frost_wraith", "forest_beast"],
+      desc: "Chilly highland cliffs haunted by Rime Wraiths. (Lv.5–7)"
+    },
+    {
+      id: "port_salis", continent: "ochreia", name: "Port Salis", icon: "⚓",
+      x: 665, y: 330, type: "port", bg: "bg_port_salis", recLv: 4,
+      enemies: ["harbor_crab", "bandit_scout"],
+      desc: "Coastal harbor. Board the Moonlight Ferry here to reach the dangerous Nocturne Isles."
+    },
+    // Temporary Hidden Raid: Revealed by defeating a Bandit Scout!
+    {
+      id: "bandit_hideout", continent: "ochreia", name: "Bandit Hideout", icon: "🏴‍☠️",
+      x: 345, y: 135, type: "raid", bg: "bg_briar_forest", recLv: 3, hidden: true,
+      raidWaves: ["bandit_scout", "bandit_scout", "bandit_scout", "bandit_scout", "bandit_captain"],
+      rewardGold: 250,
+      desc: "5-Wave Bandit Raid! Defeat 4 Scouts and the Bandit Captain for a +250g bounty, then the camp vanishes."
+    },
+    // Permanent Secret Node: Revealed by defeating a Dark Witch!
+    {
+      id: "dark_temple", continent: "ochreia", name: "Sunken Dark Temple", icon: "👁️",
+      x: 270, y: 405, type: "wild", bg: "bg_nocturne_isles", recLv: 7, hidden: true,
+      enemies: ["shadow_witch", "abyssal_archon"],
+      desc: "Secret sanctum of the Dark Witches. Rich in Forbidden Sigils! (Lv.7–9)"
+    },
+
+    // Continent 2: Nocturne Isles
+    {
+      id: "moon_landing", continent: "nocturne", name: "Moonlight Pier", icon: "⛵",
+      x: 205, y: 335, type: "port", bg: "bg_nocturne_isles", recLv: 7,
+      enemies: ["shadow_witch", "nocturne_knight"],
+      desc: "Lantern-lit dock of Nocturne Isles. Sail back to Port Salis or brave the stronger foes inland."
+    },
+    {
+      id: "whisper_marsh", continent: "nocturne", name: "Whisper Marsh", icon: "🪷",
+      x: 345, y: 310, type: "wild", bg: "bg_nocturne_isles", recLv: 7,
+      enemies: ["shadow_witch", "abyssal_archon"],
+      desc: "Misty bioluminescent bog teeming with Dark Witches. (Lv.7–9)"
+    },
+    {
+      id: "twilight_ruins", continent: "nocturne", name: "Twilight Ruins", icon: "🏛️",
+      x: 475, y: 215, type: "wild", bg: "bg_nocturne_isles", recLv: 8,
+      enemies: ["nocturne_knight", "abyssal_archon"],
+      desc: "Shattered observatory guarded by elite Sentinels and Archons. (Lv.8–10)"
+    },
+    {
+      id: "starfall_spire", continent: "nocturne", name: "Starfall Spire", icon: "🌠",
+      x: 590, y: 325, type: "wild", bg: "bg_nocturne_isles", recLv: 9,
+      enemies: ["nocturne_knight", "frost_wraith"],
+      desc: "Crystal tower where falling starlight drops double Aether runes. (Lv.9–11)"
+    },
+    {
+      id: "eclipse_sanctum", continent: "nocturne", name: "Eclipse Sanctum", icon: "🐉",
+      x: 710, y: 185, type: "boss", bg: "bg_nocturne_isles", recLv: 11,
+      enemies: ["eclipse_leviathan"],
+      desc: "Lair of the Eclipse Leviathan. Bring elixirs and Forbidden Spells! (Lv.11+ Boss)"
+    }
+  ],
+
+  achievements: [
+    { id: "first_win", name: "First Spark", desc: "Win your first battle in Ochreia." },
+    { id: "first_craft", name: "Rune Weaver", desc: "Craft a new spell in the 6×6 Matrix." },
+    { id: "clear_hideout", name: "Bounty Hunter", desc: "Clear all 5 waves of a Bandit Hideout." },
+    { id: "find_temple", name: "Forbidden Seeker", desc: "Uncover the hidden Sunken Dark Temple." },
+    { id: "tier2_evo", name: "Awakened Witch", desc: "Reach Level 5 and evolve to Tier II." },
+    { id: "tier3_evo", name: "Grand Archmage", desc: "Reach Level 10 and evolve to Tier III." },
+    { id: "slay_leviathan", name: "Eclipse Bane", desc: "Defeat the Eclipse Leviathan." }
+  ]
+};

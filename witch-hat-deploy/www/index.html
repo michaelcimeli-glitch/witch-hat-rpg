@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Witch Hat RPG: Chronicles of Ochreia</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ==================== TITLE SCREEN ==================== -->
+    <section id="screen-title" class="screen active">
+      <div class="title-card gba-panel">
+        <div class="parchment-ribbon">CHRONICLES OF OCHREIA</div>
+        <h1 class="game-logo">WITCH HAT RPG</h1>
+        <p class="game-subtitle">A 16-Bit Single-Player Arcane Adventure</p>
+
+        <div id="title-sprite-showcase" class="sprite-showcase"></div>
+
+        <div class="title-actions">
+          <button id="btn-continue" class="gba-btn gba-btn-gold hidden">▶ Continue Journey</button>
+          <button id="btn-new-game" class="gba-btn gba-btn-primary">✦ New Journey</button>
+        </div>
+
+        <p class="version-tag">v2.0 Modular • Offline Local Autosave</p>
+      </div>
+    </section>
+
+    <!-- ==================== CHARACTER CREATION ==================== -->
+    <section id="screen-create" class="screen">
+      <header class="parchment-banner">
+        <span class="banner-title">✦ CREATE YOUR WITCH</span>
+        <button id="btn-back-title" class="gba-btn-mini">Back</button>
+      </header>
+
+      <div class="scroll-body create-layout">
+        <!-- Live Preview & Evolution Strip -->
+        <div class="gba-panel preview-panel">
+          <div class="create-preview-row">
+            <div class="hero-stage-box">
+              <div id="create-sprite-preview" class="sprite-preview-lg"></div>
+              <div class="ground-shadow"></div>
+            </div>
+            <div class="create-identity">
+              <label class="field-label" for="input-witch-name">Witch Name</label>
+              <input id="input-witch-name" class="gba-input" type="text" maxlength="16" value="Elara" placeholder="Enter name..." />
+              <div id="create-class-summary" class="class-summary"></div>
+            </div>
+          </div>
+          <div class="evo-strip-label">3-Tier Evolution Path</div>
+          <div id="create-evo-strip" class="evo-strip"></div>
+        </div>
+
+        <!-- Class Selection -->
+        <div class="gba-panel">
+          <div class="panel-heading">Choose Arcane Class</div>
+          <div id="create-class-grid" class="class-grid"></div>
+          <div class="panel-heading sub-heading">DLC Expansion Previews (Locked)</div>
+          <div id="create-dlc-grid" class="class-grid dlc-grid"></div>
+        </div>
+
+        <!-- Appearance Customizer -->
+        <div class="gba-panel">
+          <div class="panel-heading-row">
+            <span class="panel-heading">Customize Appearance</span>
+            <button id="btn-create-random" class="gba-btn-mini gba-btn-gold">🎲 Random</button>
+          </div>
+          <div id="create-customizer-controls" class="customizer-controls"></div>
+        </div>
+
+        <button id="btn-start-adventure" class="gba-btn gba-btn-gold btn-block">
+          ✦ Begin Chronicles of Ochreia
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN GAME SCREEN ==================== -->
+    <section id="screen-game" class="screen">
+      <!-- Top Parchment HUD Banner -->
+      <header id="top-hud" class="parchment-banner">
+        <div class="hud-left">
+          <span id="hud-time-badge" class="time-badge">☀️ DAY</span>
+          <span id="hud-location-name" class="banner-title">BRINDLE TOWN — OCHREIA</span>
+        </div>
+        <div class="hud-right">
+          <span id="hud-gold" class="hud-pill">🪙 120g</span>
+          <span id="hud-level" class="hud-pill">Lv.1</span>
+        </div>
+      </header>
+
+      <!-- Mini Hero Status Strip -->
+      <div class="mini-status-strip">
+        <div class="mini-bar-group">
+          <span class="bar-label">HP</span>
+          <div class="notched-bar bar-hp"><div id="hud-hp-fill" class="bar-fill"></div><span id="hud-hp-text" class="bar-text">0/0</span></div>
+        </div>
+        <div class="mini-bar-group">
+          <span class="bar-label">MP</span>
+          <div class="notched-bar bar-mp"><div id="hud-mp-fill" class="bar-fill"></div><span id="hud-mp-text" class="bar-text">0/0</span></div>
+        </div>
+        <div class="mini-bar-group xp-group">
+          <span class="bar-label">XP</span>
+          <div class="notched-bar bar-xp"><div id="hud-xp-fill" class="bar-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- Tab Content Area -->
+      <main id="main-viewport">
+
+        <!-- TAB 1: WORLD MAP -->
+        <div id="tab-map" class="tab-panel active">
+          <div class="map-toolbar">
+            <div class="continent-switch">
+              <button id="btn-cont-ochreia" class="gba-btn-mini active">Ochreia</button>
+              <button id="btn-cont-nocturne" class="gba-btn-mini">Nocturne Isles</button>
+              <button id="btn-cont-brim" class="gba-btn-mini hidden">Brim-Hat Isles</button>
+              <button id="btn-cont-dune" class="gba-btn-mini">Dune-Hat Isles</button>
+            </div>
+            <div class="zoom-controls">
+              <button id="btn-zoom-out" class="gba-btn-mini">−</button>
+              <button id="btn-zoom-reset" class="gba-btn-mini">1×</button>
+              <button id="btn-zoom-in" class="gba-btn-mini">+</button>
+            </div>
+          </div>
+
+          <div id="map-viewport" class="map-viewport">
+            <div id="map-world" class="map-world">
+              <canvas id="map-canvas" width="900" height="560"></canvas>
+              <div id="map-nodes-layer" class="map-nodes-layer"></div>
+            </div>
+          </div>
+
+          <!-- Selected Node Action Card -->
+          <div id="map-node-card" class="gba-panel node-action-card">
+            <div class="node-card-info">
+              <div id="node-card-title" class="node-title">Brindle Town</div>
+              <div id="node-card-desc" class="node-desc">Safe haven with an Inn, Relic Shop, and Bounty Board.</div>
+            </div>
+            <div id="node-card-actions" class="node-actions"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: BAG & RELICS -->
+        <div id="tab-bag" class="tab-panel">
+          <div class="subtab-bar" data-group="bag">
+            <button class="subtab-btn active" data-subtab="bag-items">Potions</button>
+            <button class="subtab-btn" data-subtab="bag-relics">Relics</button>
+            <button class="subtab-btn" data-subtab="bag-glyphs">Glyphs</button>
+          </div>
+          <div class="scroll-body">
+            <div id="bag-equipped-bar" class="gba-panel equipped-bar"></div>
+            <div id="bag-content" class="item-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: SPELLS & 6x6 RUNE CRAFTING -->
+        <div id="tab-spells" class="tab-panel">
+          <div class="subtab-bar" data-group="spells">
+            <button class="subtab-btn active" data-subtab="spells-codex">Spellbook</button>
+            <button class="subtab-btn" data-subtab="spells-craft">6×6 Rune Craft</button>
+          </div>
+          <div class="scroll-body">
+            <div id="spells-codex-view"></div>
+            <div id="spells-craft-view" class="hidden">
+              <div class="gba-panel craft-panel">
+                <div class="panel-heading">6×6 Arcane Glyph Matrix</div>
+                <p class="hint-text">Select a glyph below, place it on the grid, and weave matching patterns to discover spells.</p>
+                <div id="craft-glyph-palette" class="glyph-palette"></div>
+                <div id="craft-grid" class="craft-grid-6x6"></div>
+                <div class="craft-actions">
+                  <button id="btn-craft-clear" class="gba-btn gba-btn-secondary">Clear</button>
+                  <button id="btn-craft-weave" class="gba-btn gba-btn-gold">✦ Weave Spell</button>
+                </div>
+                <div id="craft-result-log" class="craft-log"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: WITCH (PROFILE, EVO, WARDROBE, BESTIARY, ACHIEVEMENTS, SETTINGS) -->
+        <div id="tab-witch" class="tab-panel">
+          <div class="subtab-bar scrollable-subtabs" data-group="witch">
+            <button class="subtab-btn active" data-subtab="witch-profile">Profile</button>
+            <button class="subtab-btn" data-subtab="witch-evo">Evolution</button>
+            <button class="subtab-btn" data-subtab="witch-wardrobe">👗 Wardrobe</button>
+            <button class="subtab-btn" data-subtab="witch-bestiary">Bestiary</button>
+            <button class="subtab-btn" data-subtab="witch-achievements">Trophies</button>
+            <button class="subtab-btn" data-subtab="witch-settings">⚙️ Settings</button>
+          </div>
+          <div id="witch-content" class="scroll-body"></div>
+        </div>
+
+      </main>
+
+      <!-- Bottom 4-Tab Mobile Navigation -->
+      <nav id="bottom-nav" class="bottom-nav">
+        <button class="nav-btn active" data-tab="tab-map"><span class="nav-ico">🗺️</span><span>Map</span></button>
+        <button class="nav-btn" data-tab="tab-bag"><span class="nav-ico">🎒</span><span>Bag</span></button>
+        <button class="nav-btn" data-tab="tab-spells"><span class="nav-ico">✨</span><span>Spells</span></button>
+        <button class="nav-btn" data-tab="tab-witch"><span class="nav-ico">🧙</span><span>Witch</span></button>
+      </nav>
+    </section>
+
+    <!-- ==================== GBA BATTLE SCREEN ==================== -->
+    <section id="screen-battle" class="screen">
+      <!-- Top Parchment Battle Banner -->
+      <header class="parchment-banner battle-top-bar">
+        <span id="battle-location-label" class="banner-title">DAY: BRIAR FOREST — OCHREIA</span>
+        <div id="battle-turn-strip" class="portrait-strip"></div>
+      </header>
+
+      <!-- Battle Arena Backdrop & Sprites -->
+      <div id="battle-arena" class="battle-arena">
+        <div id="battle-bg" class="battle-bg"></div>
+
+        <!-- Combatant Stages -->
+        <div class="arena-actors">
+          <div id="battle-hero-slot" class="actor-slot hero-slot">
+            <div id="battle-hero-sprite" class="actor-sprite"></div>
+            <div class="ground-shadow"></div>
+          </div>
+
+          <div id="battle-enemy-slot" class="actor-slot enemy-slot">
+            <div id="battle-enemy-break-pips" class="break-pips"></div>
+            <div id="battle-enemy-sprite" class="actor-sprite"></div>
+            <div class="ground-shadow"></div>
+          </div>
+        </div>
+
+        <!-- Floating Popups & Spell VFX -->
+        <div id="battle-vfx-layer" class="vfx-layer"></div>
+      </div>
+
+      <!-- 3-Panel Beveled Navy-and-Gold GBA Battle Command Deck -->
+      <div id="battle-deck" class="battle-deck">
+        <!-- Panel 1: Hero Vitals -->
+        <div class="deck-panel deck-hero">
+          <div class="deck-header">
+            <span id="battle-hero-name" class="deck-name">Elara</span>
+            <span id="battle-hero-class" class="deck-tag">Scholar</span>
+          </div>
+          <div class="stat-row">
+            <span class="bar-label">HP</span>
+            <div class="notched-bar bar-hp"><div id="battle-hero-hp-fill" class="bar-fill"></div><span id="battle-hero-hp-text" class="bar-text">0/0</span></div>
+          </div>
+          <div class="stat-row">
+            <span class="bar-label">MP</span>
+            <div class="notched-bar bar-mp"><div id="battle-hero-mp-fill" class="bar-fill"></div><span id="battle-hero-mp-text" class="bar-text">0/0</span></div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Command Grid & Sub-Drawer -->
+        <div class="deck-panel deck-commands">
+          <div id="battle-main-cmds" class="cmd-grid">
+            <button id="cmd-strike" class="gba-cmd-btn">⚔️ Strike <small>+MP</small></button>
+            <button id="cmd-spells" class="gba-cmd-btn">✨ Spells</button>
+            <button id="cmd-bag" class="gba-cmd-btn">🧪 Bag</button>
+            <button id="cmd-guard" class="gba-cmd-btn">🛡️ Guard</button>
+          </div>
+          <div id="battle-sub-drawer" class="cmd-sub-drawer hidden"></div>
+        </div>
+
+        <!-- Panel 3: Enemy Vitals & Combat Log -->
+        <div class="deck-panel deck-enemy">
+          <div class="deck-header">
+            <span id="battle-enemy-name" class="deck-name">Bandit Scout</span>
+            <span id="battle-enemy-weak" class="deck-weak">Weak: 🔥</span>
+          </div>
+          <div class="stat-row">
+            <span class="bar-label">HP</span>
+            <div class="notched-bar bar-enemy"><div id="battle-enemy-hp-fill" class="bar-fill"></div><span id="battle-enemy-hp-text" class="bar-text">0/0</span></div>
+          </div>
+          <div id="battle-log" class="battle-log">A wild foe blocks the path!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODAL OVERLAY ==================== -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div id="modal-box" class="gba-panel modal-box">
+        <div class="modal-header">
+          <span id="modal-title" class="panel-heading">Notice</span>
+          <button id="modal-close" class="gba-btn-mini">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+        <div id="modal-footer" class="modal-footer"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modular Game Scripts (Loaded in Dependency Order) -->
+  <script src="js/data.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/combat.js"></script>
+  <script src="js/main.js"></script>
+<script>
+    if (new URLSearchParams(window.location.search).get("resume") === "1") {
+      window.addEventListener("load", () => {
+        const tryResume = setInterval(() => {
+          const btn = document.getElementById("btn-continue");
+          if (btn && !btn.classList.contains("hidden")) {
+            clearInterval(tryResume);
+            btn.click();
+            history.replaceState({}, "", window.location.pathname);
+          }
+        }, 50);
+        setTimeout(() => clearInterval(tryResume), 3000);
+      });
+    }
+  </script>
+</body>
+</html>
